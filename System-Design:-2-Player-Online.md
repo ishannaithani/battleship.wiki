@@ -32,7 +32,7 @@ By default, the first turn is the player that connected first. We can reuse the 
 #### Firing on opponent's grid
 In the existing system, we have an event listener on click of the `Cell`. This executes the `fire` method of `Cell` component. We can modify this to emit a message `socket.to(roomId).emit('fire', { rowIndex, columnIndex })` on socket channel that can send payload such as `rowIndex` and `columnIndex`. The socket server can relay this message to the other player in the room which can receive this like `socket.on('fire')`.
 
-The opponent's client can lookup the the `PlayerState.GridState[rowIndex][columnIndex]` to check wether the `CellState.state` was busy or empty. If busy, the next `StateValue` is a miss otherwise it is a hit. We can then update this by call the `ActionKind.SetCellHitMissState` and emit a message  `socket.to(roomId).emit('cellUpdated', { rowIndex, columnIndex, newCellState })`. CellState will have the boolean `sunken` as well to indicate if a `Ship` has been destroyed.
+The opponent's client can lookup the the `PlayerState.GridState[rowIndex][columnIndex]` to check wether the `CellState.state` was busy or empty. If busy, the next `StateValue` is a miss otherwise it is a hit. We can then update this by call the `ActionKind.SetCellHitMissState` and emit a message  `socket.to(roomId).emit('cellUpdated', { rowIndex, columnIndex, newCellState })`. 
 
 
 
