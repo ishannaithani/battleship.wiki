@@ -11,7 +11,12 @@ Why WebSockets - The game will be played in realtime with multiple player connec
 * There is no option to save the game. The game state is not persisted.
 
 ### Solutioning
-We will need to set up a server on the backend to which our players will be connected. This can be achieved with [Express](https://expressjs.com/) with [Socket.IO](https://socket.io/) (abstraction built over the WebSockets protocol) - keeping things within the JavaScript ecosystem.
+We will need to set up a server on the backend to which our players will be connected. This can be achieved with [Express](https://expressjs.com/) with [Socket.IO](https://socket.io/) (abstraction built over the WebSockets protocol) - keeping things within the JavaScript ecosystem. We can host the socket server on a cloud service provider such as Azure and get the server address and port so that our player client can connect.
+
+#### Starting a game
+When a player has placed all his `Ships` on the `BaseGrid`, they can click the start button. This will initiate a call to connect to the socket server. We can do this in the [startGame](https://github.com/ishannaithani/battleship/blob/535d50e04acab3437985a9ff60b0843ca23ab5ad/src/components/game/PlayerActions.tsx#L27) function of `PlayerActions`
+
+
 
 
 ## Approach 1: WebRTC Peer to Peer
