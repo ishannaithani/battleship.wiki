@@ -3,7 +3,7 @@ The game will be played in realtime with multiple player connected to each other
 
 ### Challenges
 * Presently, both players are physically present and the game is played on the same device. In online mode, we would need to devise a strategy of how to introduce and connect both players.
-* In the existing system, `GameState` is updated based on the player events i.e. a click (both players and same device/browser) that executes the `fire` method that would `dispatch` certain actions to update the `GameState`. This would trigger a re-render and update the UI. In an online scenario, the opponent is remote and the user events would need to converted be socket events.
+* In the existing system, [GameState](https://github.com/ishannaithani/battleship/blob/535d50e04acab3437985a9ff60b0843ca23ab5ad/src/App.model.ts#L121) is updated based on the player events i.e. a click (both players and same device/browser) that executes the `fire` method that would `dispatch` certain actions to update the `GameState`. This would trigger a re-render and update the UI. In an online scenario, the opponent is remote and the user events would need to converted be socket events.
 * Current design has access to both `PlayerState` within the `GameState`. The application is aware of where both players `Ships` are placed. We need to remove the opponent's data pertaining to location of his `Ships`.
 
 ### Assumptions
