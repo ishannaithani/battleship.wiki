@@ -29,7 +29,9 @@ Once the second player has joined the room, we can emit a `broadcast` message in
 #### Player turn management
 By default, the first turn is the player that connected first. We can reuse the `PlayerState.currentTurn` to conduct turn management. However, we would need the server to inform the first player about their turn. With the join room broadcast message, we can send another field `currentTurn` with first player's socketID. The first player client would match the ID and set `PlayerState.fireEnabled` to `true` for the opponent's grid. The existing actions `ActionKind.SetCurrentTurn` and `ActionKind.ToggleIsGridEnabled` can be used to perform this state update.
 
-#### Firing on opponent cell
+#### Firing on opponent's grid
+In the existing system, we have an event listener on click of the `Cell`. This executes the `fire` method of `Cell` component. We can modify this to emit a message `socket.to(roomId).emit('fire', { rowIndex, columnIndex })` on socket channel that can send payload such as `rowIndex` and `columnIndex`. The socket server can relay this message to the other player in the room which can receive this like `socket.on('fire')`.
+
 
 
 
