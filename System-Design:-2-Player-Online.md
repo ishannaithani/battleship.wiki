@@ -34,6 +34,8 @@ In the existing system, we have an event listener on click of the `Cell`. This e
 
 The opponent's client can lookup the the `PlayerState.GridState[rowIndex][columnIndex]` to check wether the `CellState.state` was busy or empty. If busy, the next `StateValue` is a miss otherwise it is a hit. We can then update this by call the `ActionKind.SetCellHitMissState` and emit a message  `socket.to(roomId).emit('cellUpdated', { rowIndex, columnIndex, newCellState })`. 
 
+#### Ship Sink/Destroy
+Whenever a player receives a `fire` on their socket their client would know if its a hit or a miss. Subsequently, the client can check in `PlayerState.ShipTracker` to check if the `ship.sunken` is `true`. If `true`, the client can return the ship's locations on the socket like `socket.to(roomId).emit('shipSunk', { locations: ship.locations })`
 
 
 
