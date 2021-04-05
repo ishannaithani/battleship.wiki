@@ -24,7 +24,14 @@ When the first player makes the connection with the socket server, the server ca
 #### Inviting the second player
 Once the first player has the `roomID`, we can generate a URL and add the `roomID` as a query parameter or a path parameter. This can be shared with the second player. When this URL is entered in the browser, we can detect the presence of a `roomID` and try to `join` that room after second player has connected to the socket server.
 
-Once the second player has joined the room, we can emit a `broadcast` message in `room` that the game is started and we can update the `GameState.started` flag.
+Once the second player has joined the room, we can emit a `broadcast` message in `room` that the game is started and we can update the `GameState.started` flag by dispatching our existing `ActionKind.StartGame` action.
+
+#### Player turn management
+By default, the first turn is the player that connected first. We can reuse the `PlayerState.currentTurn` to conduct turn management. However, we would need the server to inform the first player about their turn. With the join room broadcast message, we can send another field `currentTurn` with first player's socketID. The first player client would match the ID and set `PlayerState.fireEnabled` to `true` for the opponent's grid. The existing actions `ActionKind.SetCurrentTurn` and `ActionKind.ToggleIsGridEnabled` can be used to perform this state update.
+
+#### Firing on opponent cell
+
+
 
 
 
