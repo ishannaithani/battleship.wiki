@@ -32,10 +32,13 @@ By default, the first turn is the player that connected first. We can reuse the 
 #### Firing on opponent's grid
 In the existing system, we have an event listener on click of the `Cell`. This executes the `fire` method of `Cell` component. We can modify this to emit a message `socket.to(roomId).emit('fire', { rowIndex, columnIndex })` on socket channel that can send payload such as `rowIndex` and `columnIndex`. The socket server can relay this message to the other player in the room which can receive this like `socket.on('fire')`.
 
-The opponent's client can lookup the the `PlayerState.GridState[rowIndex][columnIndex]` to check wether the `CellState.state` was busy or empty. If busy, the next `StateValue` is a miss otherwise it is a hit. We can then update this by call the `ActionKind.SetCellHitMissState` and emit a message  `socket.to(roomId).emit('cellUpdated', { rowIndex, columnIndex, newCellState })`. 
+The opponent's client can lookup the the `PlayerState.GridState[rowIndex][columnIndex]` to check wether the `CellState.state` was busy or empty. If busy, the next `StateValue` is a miss otherwise it is a hit. We can then update this by call the `ActionKind.SetCellHitMissState` and `ActionKind.UpdateShipTracker` and emit a message  `socket.to(roomId).emit('cellUpdated', { rowIndex, columnIndex, newCellState })`. 
 
 #### Ship Sink/Destroy
 Whenever a player receives a `fire` on their socket their client would know if its a hit or a miss. Subsequently, the client can check in `PlayerState.ShipTracker` to check if the `ship.sunken` is `true`. If `true`, the client can return the ship's locations on the socket like `socket.to(roomId).emit('shipSunk', { locations: ship.locations })`
+
+#### Player Victory
+Whenever a player receives a `fire` and its a hit, the client can check in shipTracker if 
 
 
 
