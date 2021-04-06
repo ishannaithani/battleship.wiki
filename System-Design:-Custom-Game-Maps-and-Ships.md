@@ -5,4 +5,6 @@ We can design an input control take ask for the values for `Rows` and `Columns` 
 
 We will need to need to update our `GameState` to have the `DefaultGridDimesions` instead of a fixed enum.
 
+![](https://drive.google.com/file/d/1O-kIWKKdopkWbdWWOduDwt2lCnDuzeFt/view)
+
 
