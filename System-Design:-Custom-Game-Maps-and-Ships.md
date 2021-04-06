@@ -15,6 +15,7 @@ The current system builds/generate the `Ships` from a `JSON` file called [ships.
 * Length - Input range slider from minimum 1 (square ship) to a max value. Implementation Detail: We can have some validation on the length as  value should be less than - 
   * `GridDimension.Column` if orientation is horizontal
   * `GridDimension.Row` if orientation is vertical
+* Add Ship - We can create a state variable `availableShips` on `GameState` which would be updated as we keep adding our configured ships. This state would then be fed to `ShipContainer` to render the subsequent ships.
 
 
 ### Rough sketch of the interface and state update
