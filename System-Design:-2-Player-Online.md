@@ -38,5 +38,5 @@ The opponent's client can lookup the the `PlayerState.GridState[rowIndex][column
 Whenever a player receives a `fire` on their socket their client would know if its a hit or a miss. Subsequently, the client can check in `PlayerState.ShipTracker` to check if the `ship.sunken` is `true`. If `true`, the client can return the ship's locations on the socket like `socket.to(roomId).emit('shipSunk', { locations: ship.locations })`
 
 #### Player Victory
-Whenever a player receives a `fire` and its a hit, the client can call the `checkPlayerVictory` method. This methods looks up into the `ShipTracker` map of ships and determines if all ships are sunk. This method already set the `winner` flag for the player, additionally, we can send a socket message to the room broadcasting the victory with playerId. We can subsequently display the `<GameResult />` component.
+Whenever a player receives a `fire` and its a hit, the client can call the `checkPlayerVictory` method. This methods looks up into the `ShipTracker` map of ships and determines if all ships are sunk. This method already sets the `winner` flag for the player, additionally, we can send a socket message to the room broadcasting the victory with playerId. We can subsequently display the `<GameResult />` component.
 
