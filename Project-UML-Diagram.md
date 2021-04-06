@@ -1,2 +1,1 @@
-Welcome to the battleship wiki!
-![](https://github.com/ishannaithani/battleship/blob/master/battleship-uml.png)
+<img src="https://github.com/ishannaithani/battleship/blob/master/diagrams/battleship-uml.png" />
