@@ -16,4 +16,9 @@ The current system builds/generate the `Ships` from a `JSON` file called [ships.
   * `GridDimension.Column` if orientation is horizontal
   * `GridDimension.Row` if orientation is vertical
 
+
+### Rough sketch of the interface and state update
+<img src="https://github.com/ishannaithani/battleship/blob/master/diagrams/Custom%20Ship.png" alt="drawing" width="700"/>
+
+
  
