@@ -40,3 +40,6 @@ Whenever a player receives a `fire` on their socket their client would know if i
 #### Player Victory
 Whenever a player receives a `fire` and its a hit, the client can call the `checkPlayerVictory` method. This methods looks up into the `ShipTracker` map of ships and determines if all ships are sunk. Then, we can send a socket message to the room broadcasting the victory with playerId in event called `gameOver`. On the listener of this socket event, we can check if the winnerId equals our playerId (or vice-versa), we can set the `winner` boolean in the `PlayerState`. This state update will subsequently subsequently display the `<GameResult />`
 
+### Sequence Diagram
+
+<img src="https://github.com/ishannaithani/battleship/blob/master/diagrams/socket-sequence.png" />
