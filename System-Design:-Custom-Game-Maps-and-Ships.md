@@ -4,3 +4,5 @@ The current system's 10x10 `BaseGrid` is driven by the `DefaultGridDimesions` wh
 We can design an input control take ask for the values for `Rows` and `Columns` from the user before start of the game. This could be an input range slider from a minimum value of 10 to a maximum of 30, for example. 
 
 We will need to need to update our `GameState` to have the `DefaultGridDimesions` instead of a fixed enum.
+
+
